@@ -92,7 +92,7 @@ jobs:
       contents: read 
       packages: write 
     steps: 
-      - uses: actions/download-artifact@v4 
+      - uses: actions/download-artifact@v8 
         with: 
           name: imagen 
       - name: Nombre de la imagen (en minúsculas) 
