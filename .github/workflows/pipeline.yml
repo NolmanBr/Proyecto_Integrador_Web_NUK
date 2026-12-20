@@ -77,7 +77,7 @@ jobs:
             aquasec/trivy:0.57.1 image --exit-code 0 \
             --severity CRITICAL,HIGH --ignore-unfixed app:${{ github.sha }} 
       - run: docker save app:${{ github.sha }} -o imagen.tar 
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         # 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
         with: 
           name: imagen 
