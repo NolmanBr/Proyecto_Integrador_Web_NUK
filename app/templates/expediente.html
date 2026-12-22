@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Expediente · NUK Expedientes{% endblock %}
+{% block content %}
+<h1>Expediente de {{ student.full_name }}</h1>
+<p class="lead">Usuario {{ student.username }}</p>
+{% if rows %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Curso</th><th>Código</th><th>Docente</th><th>Nota</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.course.name }}</td>
+      <td>{{ row.course.code }}</td>
+      <td>{{ row.course.teacher.full_name }}</td>
+      <td>{% if row.grade is not none %}<span class="grade">{{ '%g' % row.grade }}</span>{% else %}<span class="grade-empty">Sin calificar</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>Aún no hay cursos matriculados.</p>
+{% endif %}
+{% endblock %}

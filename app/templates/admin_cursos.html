@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Cursos · NUK Expedientes{% endblock %}
+{% block content %}
+<h1>Cursos</h1>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Código</th><th>Curso</th><th>Docente</th></tr></thead>
+  <tbody>
+  {% for course in courses %}
+    <tr><td>{{ course.code }}</td><td>{{ course.name }}</td><td>{{ course.teacher.full_name }}</td></tr>
+  {% else %}<tr><td colspan="3">Aún no hay cursos.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+<h2>Crear curso</h2>
+<form method="post" class="form-card">
+  {{ course_form.hidden_tag() }}
+  <label for="c-code">Código</label>
+  <input id="c-code" name="code" maxlength="20" required>
+  <label for="c-name">Nombre</label>
+  <input id="c-name" name="name" maxlength="120" required>
+  <label for="c-teacher_id">Docente</label>
+  <select id="c-teacher_id" name="teacher_id" required>
+    {% for value, label in course_form.teacher_id.choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+  </select>
+  <p><button type="submit">Crear curso</button></p>
+</form>
+<h2>Matricular estudiante</h2>
+<form method="post" class="form-card">
+  {{ enroll_form.hidden_tag() }}
+  <label for="e-course_id">Curso</label>
+  <select id="e-course_id" name="course_id" required>
+    {% for value, label in enroll_form.course_id.choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+  </select>
+  <label for="e-student_id">Estudiante</label>
+  <select id="e-student_id" name="student_id" required>
+    {% for value, label in enroll_form.student_id.choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+  </select>
+  <p><button type="submit">Matricular</button></p>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Mis cursos · NUK Expedientes{% endblock %}
+{% block content %}
+<h1>Mis cursos</h1>
+<p class="lead">Elige un curso para calificar a sus estudiantes.</p>
+{% if courses %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Código</th><th>Curso</th><th></th></tr></thead>
+  <tbody>
+  {% for course in courses %}
+    <tr><td>{{ course.code }}</td><td>{{ course.name }}</td><td><a href="{{ url_for('main.curso', course_id=course.id) }}">Ver estudiantes</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p>Todavía no tienes cursos asignados. Pide al administrador que te asigne uno.</p>{% endif %}
+{% endblock %}

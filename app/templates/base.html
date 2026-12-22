@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NUK Expedientes{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">NUK Expedientes</a>
+      {% if g.user %}
+        {% if g.user.role == 'estudiante' %}<a href="{{ url_for('main.mi_expediente') }}">Mi expediente</a>{% endif %}
+        {% if g.user.role == 'docente' %}<a href="{{ url_for('main.cursos') }}">Mis cursos</a>{% endif %}
+        {% if g.user.role == 'admin' %}
+          <a href="{{ url_for('admin.usuarios') }}">Usuarios</a>
+          <a href="{{ url_for('admin.cursos') }}">Cursos</a>
+          <a href="{{ url_for('admin.auditoria') }}">Auditoría</a>
+        {% endif %}
+        <span class="badge">{{ g.user.full_name }} ({{ g.user.role }})</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="quiet" type="submit">Cerrar sesión</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}<p class="flash" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

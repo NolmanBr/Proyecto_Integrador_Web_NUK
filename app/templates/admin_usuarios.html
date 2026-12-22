@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Usuarios · NUK Expedientes{% endblock %}
+{% block content %}
+<h1>Usuarios</h1>
+<form class="inline" method="get">
+  <label for="q">Buscar por nombre</label>
+  <input id="q" name="q" type="search" value="{{ q }}" maxlength="60">
+  <button type="submit">Buscar</button>
+</form>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for user in users %}
+    <tr>
+      <td>{{ user.username }}</td>
+      <td>{{ user.full_name }}{% if user.role == 'estudiante' %} · <a href="{{ url_for('main.expediente', student_id=user.id) }}">expediente</a>{% endif %}</td>
+      <td>
+        <form class="inline" method="post" action="{{ url_for('admin.cambiar_rol', user_id=user.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select name="role" aria-label="Rol de {{ user.username }}">
+            {% for r in ['estudiante', 'docente', 'admin'] %}<option value="{{ r }}" {% if r == user.role %}selected{% endif %}>{{ r }}</option>{% endfor %}
+          </select>
+          <button class="quiet" type="submit">Cambiar rol</button>
+        </form>
+      </td>
+      <td>{{ 'Activo' if user.active else 'Inactivo' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin.cambiar_estado', user_id=user.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="quiet" type="submit">{{ 'Desactivar' if user.active else 'Activar' }}</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">Ningún usuario coincide con la búsqueda.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<h2>Crear usuario</h2>
+<form method="post" class="form-card" novalidate>
+  {{ form.hidden_tag() }}
+  <label for="new-username">Usuario</label>
+  <input id="new-username" name="username" maxlength="40" required>
+  <label for="new-name">Nombre completo</label>
+  <input id="new-name" name="full_name" maxlength="120" required>
+  <label for="new-email">Correo</label>
+  <input id="new-email" name="email" type="email" maxlength="120" required>
+  <label for="new-role">Rol</label>
+  <select id="new-role" name="role">
+    <option value="estudiante">estudiante</option><option value="docente">docente</option><option value="admin">admin</option>
+  </select>
+  <label for="new-password">Contraseña inicial (mínimo 12 caracteres)</label>
+  <input id="new-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+  {% for field in form %}{% for error in field.errors %}<p class="field-error">{{ field.label.text }}: {{ error }}</p>{% endfor %}{% endfor %}
+  <p><button type="submit">Crear usuario</button></p>
+</form>
+{% endblock %}
